@@ -101,7 +101,7 @@ function getSubData(data) {
     ret.maxSub = Math.max(ret.maxSub, problems[p].subs);
     ret.maxAc = Math.max(ret.maxAc, problems[p].solved);
 
-    if (problems[p].solved == problems[p].subs) ret.solvedWithOneSub++;
+    if (problems[p].solved > 0 && problems[p].subs == 1) ret.solvedWithOneSub++;
   }
   ret.averageSub = ret.totalSub / ret.solved;
   ret.problems = Object.keys(problems);
