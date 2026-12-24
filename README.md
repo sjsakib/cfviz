@@ -11,6 +11,7 @@ This is code repository for a simple analytics visualization site for [Codeforce
 * Levels chart
 * Total tried problems count
 * Total solved problems count
+* Average solved problems per day (all calendar days and active submission days)
 * Average and max attempts
 * Count of problems solved with one submission
 * Max AC for a single problem (It indicates in how many ways someone solved a problem)

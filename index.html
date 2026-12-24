@@ -27,6 +27,7 @@
   <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/material-design-lite/1.3.0/material.min.js"></script>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="js/stats.js"></script>
   <script src="js/single.js"></script>
 </head>
 
@@ -95,6 +96,16 @@
                 <td class="mdl-data-table__cell--non-numeric">Solved</td>
                 <td id="solved"></td>
                 <span class="mdl-tooltip" for="solved">Problems appearing on both div 1 and div 2 may get counted twice for div 2 users</span>
+              </tr>
+              <tr>
+                <td class="mdl-data-table__cell--non-numeric">Average solved / day (all calendar days)</td>
+                <td id="avgSolvedPerCalendarDay"></td>
+                <span class="mdl-tooltip" for="avgSolvedPerCalendarDay">Average solved problems per day across all calendar days in the years from the first to the last submission, including days without submissions</span>
+              </tr>
+              <tr>
+                <td class="mdl-data-table__cell--non-numeric">Average solved / day (active days)</td>
+                <td id="avgSolvedPerActiveDay"></td>
+                <span class="mdl-tooltip" for="avgSolvedPerActiveDay">Average solved problems per day with at least one submission</span>
               </tr>
               <tr>
                 <td class="mdl-data-table__cell--non-numeric">Average attempts</td>
