@@ -1,0 +1,10 @@
+{
+  "name": "cfviz",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/stats.test.js",
+    "lint": "npx --yes prettier@3.3.3 --check --end-of-line auto js/stats.js tests/stats.test.js package.json",
+    "build": "node --check js/stats.js && node --check js/single.js && node --check js/compare.js && node --check js/compare_helper.js && node --check js/vir.js && node --check js/calculate.js && node --check sw.js"
+  }
+}

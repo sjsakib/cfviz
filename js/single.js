@@ -11,6 +11,7 @@ var totalSub = 0;
 var heatmap = {};
 var heatmapData = {};
 var years = 0;
+var submissionEvents = [];
 
 var req1, req2;
 
@@ -50,6 +51,8 @@ $(document).ready(function () {
       // parsing all the submission and saving useful data. Don't remember why from the back
       for (var i = data.result.length - 1; i >= 0; i--) {
         var sub = data.result[i];
+        var date = new Date(sub.creationTimeSeconds * 1000); // submission date
+        date.setHours(0, 0, 0, 0);
 
         // creating unique key for problem {contestID + problem name + problem rating}
         var rating;
@@ -96,8 +99,11 @@ $(document).ready(function () {
           problems[problemId].solved++;
         }
 
+        var isFirstSolve =
+          problems[problemId].solved === 1 && sub.verdict == 'OK';
+
         // modifying level, rating, and tag counter on first AC.
-        if (problems[problemId].solved === 1 && sub.verdict == 'OK') {
+        if (isFirstSolve) {
           sub.problem.tags.forEach(function (t) {
             if (tags[t] === undefined) tags[t] = 1;
             else tags[t]++;
@@ -126,11 +132,13 @@ $(document).ready(function () {
         else langs[sub.programmingLanguage]++;
 
         //updating the heatmap
-        var date = new Date(sub.creationTimeSeconds * 1000); // submission date
-        date.setHours(0, 0, 0, 0);
         if (heatmap[date.valueOf()] === undefined) heatmap[date.valueOf()] = 1;
         else heatmap[date.valueOf()]++;
         totalSub = data.result.length;
+        submissionEvents.push({
+          timestamp: sub.creationTimeSeconds,
+          problemId: isFirstSolve ? problemId : null
+        });
 
         // how many years are there between first and last submission
         years =
@@ -550,6 +558,13 @@ function drawCharts() {
       (solved ? ((solvedWithOneSub / solved) * 100).toFixed(2) : 0) +
       '%)'
   );
+  var dailyStats = CFVizStats.summarizeEvents(submissionEvents);
+  $('#avgSolvedPerCalendarDay').html(
+    CFVizStats.formatAverage(dailyStats.totals.avgPerCalendarDay)
+  );
+  $('#avgSolvedPerActiveDay').html(
+    CFVizStats.formatAverage(dailyStats.totals.avgPerActiveDay)
+  );
 
   unsolved.forEach(function (p) {
     var url = get_url(p);
@@ -571,6 +586,7 @@ function resetData() {
   problems = {};
   totalSub = 0;
   heatmap = {};
+  submissionEvents = [];
   ratings = {};
   $('#mainSpinner').addClass('is-active');
   $('.to-clear').empty();
